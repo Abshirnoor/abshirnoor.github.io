@@ -1,36 +1,3 @@
-// Project Data
-const projects = [
-    {
-        title: "iRise hub",
-        description: "Backend development",
-        image: "images/work1.jpg",
-        date: "2023",
-        location: "MGQ, Somalia"
-    },
-    {
-        title: "Minbar Space",
-        description: "",
-        image: "images/work2.jpg",
-        date: "2023",
-        location: "MGQ, Somalia"
-    },
-    {
-        title: "Raagsan",
-        description: "Backend development",
-        image: "images/work3.jpg",
-        date: "2023",
-        location: "MGQ, Somalia"
-    },
-    {
-        title: "Rise Academy",
-        description: "Backend development",
-        image: "images/work4.jpg",
-        date: "2023",
-        location: "Mogadishu, Somalia"
-    },
-    
-];
-
 // Load shared menu
 function loadMenu() {
     // Prevent loading menu multiple times
@@ -112,12 +79,11 @@ function highlightCurrentPage() {
     
     if (pageTitle && pageHeader) {
         const titles = {
-            'biography.html': 'Biography',
+            'biography.html': 'About',
             'projects.html': 'Portfolio',
             'services.html': 'Services',
             'repositories.html': 'Repositories',
-            'cv.html': 'Curriculum Vitae',
-            'bookshelf.html': 'Bookshelf'
+            'cv.html': 'Curriculum Vitae'
         };
         
         if (titles[currentPage]) {
@@ -137,9 +103,6 @@ function highlightCurrentPage() {
     });
 }
 
-// DOM Elements
-const projectsContainer = document.querySelector('.projects-container');
-
 // Load menu when page loads
 document.addEventListener('DOMContentLoaded', () => {
     // Load menu with a small delay to prevent blocking the main thread
@@ -147,11 +110,19 @@ document.addEventListener('DOMContentLoaded', () => {
         loadMenu();
     }, 10);
     
-    // Initialize bookshelf navigation dots if on bookshelf page
-    if (window.location.pathname.includes('bookshelf.html')) {
-        initializeBookshelfNavigation();
+    // Show confirmation after a CV request was sent
+    const sentNote = document.getElementById('cv-request-sent');
+    const requestForm = document.getElementById('cv-request-form');
+    if (sentNote && requestForm && new URLSearchParams(window.location.search).get('sent') === '1') {
+        sentNote.hidden = false;
+        requestForm.hidden = true;
     }
-    
+
+    // Repositories page: load repos live from GitHub
+    if (document.getElementById('repo-grid')) {
+        loadGitHubRepos();
+    }
+
     // Handle GitHub avatar fallback
     const githubAvatar = document.getElementById('github-avatar');
     if (githubAvatar) {
@@ -160,209 +131,123 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
     
-    // Cleanup on page unload
-    window.addEventListener('beforeunload', () => {
-        // Clear any timeouts to prevent memory leaks
-        if (resizeTimeout) {
-            clearTimeout(resizeTimeout);
-        }
-    });
 });
 
-// Bookshelf navigation dots functionality
-function initializeBookshelfNavigation() {
-    const booksContainer = document.querySelector('.books-container');
-    const dots = document.querySelectorAll('.dot');
-    
-    if (!booksContainer || !dots.length) return;
-    
-    // Update active dot based on scroll position with throttling
-    let scrollTimeout;
-    booksContainer.addEventListener('scroll', () => {
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => {
-            const index = Math.round(booksContainer.scrollLeft / window.innerWidth);
-            dots.forEach(dot => dot.classList.remove('active'));
-            if (dots[index]) {
-                dots[index].classList.add('active');
-            }
-        }, 16); // ~60fps throttling
-    });
-    
-    // Click dot to scroll to specific book
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => {
-            booksContainer.scrollTo({
-                left: index * window.innerWidth,
-                behavior: 'smooth'
-            });
-        });
-    });
-}
-
-// Render Projects
-function renderProjects() {
-    if (!projectsContainer) return;
-    
-    try {
-        projects.forEach(project => {
-            if (!project || !project.title || !project.image) return;
-            
-            const projectElement = document.createElement('div');
-            projectElement.className = 'project-item';
-            
-            // Create elements safely without innerHTML
-            const imageContainer = document.createElement('div');
-            imageContainer.className = 'project-image-container';
-            
-            const img = document.createElement('img');
-            img.src = project.image;
-            img.alt = project.title;
-            img.className = 'project-image';
-            imageContainer.appendChild(img);
-            
-            const infoContainer = document.createElement('div');
-            infoContainer.className = 'project-info';
-            
-            const title = document.createElement('h2');
-            title.className = 'project-title';
-            title.textContent = project.title;
-            
-            const description = document.createElement('p');
-            description.className = 'project-description';
-            description.textContent = project.description || '';
-            
-            const meta = document.createElement('div');
-            meta.className = 'project-meta';
-            
-            const date = document.createElement('span');
-            date.textContent = project.date || '';
-            meta.appendChild(date);
-            
-            infoContainer.appendChild(title);
-            infoContainer.appendChild(description);
-            infoContainer.appendChild(meta);
-            
-            projectElement.appendChild(imageContainer);
-            projectElement.appendChild(infoContainer);
-            projectsContainer.appendChild(projectElement);
-        });
-    } catch (error) {
-        // Silently handle rendering errors
-    }
-}
-
-// Horizontal Scroll Handling
-function handleHorizontalScroll(e) {
-    if (!projectsContainer || e.deltaY === 0) return;
-    
-    try {
-        e.preventDefault();
-        const scrollAmount = e.deltaY > 0 ? window.innerWidth : -window.innerWidth;
-        projectsContainer.scrollBy({
-            left: scrollAmount,
-            behavior: 'smooth'
-        });
-    } catch (error) {
-        // Silently handle scroll errors
-    }
-}
-
-// Arrow Key Navigation
-function handleKeyNavigation(e) {
-    if (!projectsContainer) return;
-    
-    try {
-        const scrollAmount = window.innerWidth;
-        
-        if (e.key === 'ArrowRight') {
-            projectsContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        } else if (e.key === 'ArrowLeft') {
-            projectsContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-        }
-    } catch (error) {
-        // Silently handle key navigation errors
-    }
-}
-
-// Initialize
+// Portfolio: show the rest of the work list
 document.addEventListener('DOMContentLoaded', () => {
-    if (projectsContainer) {
-        renderProjects();
-        
-        // Initialize navigation dots
-        initializeProjectDots();
-        
-        // Event Listeners
-        projectsContainer.addEventListener('wheel', handleHorizontalScroll, { passive: false });
-        document.addEventListener('keydown', handleKeyNavigation);
-    }
+    const toggle = document.getElementById('work-toggle');
+    if (!toggle) return;
+
+    const extra = document.querySelectorAll('.work-item.is-extra');
+    const label = toggle.querySelector('.work-toggle-label');
+    label.textContent = `Show all projects (${extra.length} more)`;
+
+    toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        extra.forEach(item => { item.hidden = open; });
+        toggle.setAttribute('aria-expanded', String(!open));
+        label.textContent = open ? `Show all projects (${extra.length} more)` : 'Show fewer projects';
+        if (open) document.getElementById('work').scrollIntoView({ behavior: 'smooth' });
+    });
 });
 
-// Initialize project navigation dots
-function initializeProjectDots() {
-    const projectsContainer = document.querySelector('.projects-container');
-    const dots = document.querySelectorAll('.dot');
-    
-    if (!projectsContainer || !dots.length) return;
-    
-    try {
-        // Update active dot based on scroll position with throttling
-        let scrollTimeout;
-        projectsContainer.addEventListener('scroll', () => {
-            clearTimeout(scrollTimeout);
-            scrollTimeout = setTimeout(() => {
-                try {
-                    const index = Math.round(projectsContainer.scrollLeft / window.innerWidth);
-                    dots.forEach(dot => dot.classList.remove('active'));
-                    if (dots[index]) {
-                        dots[index].classList.add('active');
-                    }
-                } catch (error) {
-                    // Silently handle scroll event errors
+// Repositories page: every public repository, newest activity first, synced from GitHub
+const GITHUB_USER = 'Abshirnoor';
+const REPOS_SHOWN = 6;
+const REPOS_HIDDEN = ['abshirnoor']; // profile README repo, not a project
+
+function loadGitHubRepos() {
+    const grid = document.getElementById('repo-grid');
+    const toggle = document.getElementById('repo-toggle');
+    const statsBox = document.getElementById('github-stats');
+
+    fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`)
+        .then(res => res.ok ? res.json() : Promise.reject(res.status))
+        .then(repos => {
+            const list = repos
+                .filter(repo => !repo.fork && !repo.archived && !REPOS_HIDDEN.includes(repo.name.toLowerCase()))
+                .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
+            if (!list.length) return; // keep the fallback cards
+
+            grid.replaceChildren(...list.map((repo, i) => {
+                const card = buildRepoCard(repo);
+                if (i >= REPOS_SHOWN) {
+                    card.classList.add('is-extra');
+                    card.hidden = true;
                 }
-            }, 16); // ~60fps throttling
+                return card;
+            }));
+
+            if (statsBox) {
+                const stars = list.reduce((sum, repo) => sum + repo.stargazers_count, 0);
+                document.getElementById('repo-count').textContent =
+                    `${list.length} public repositories` + (stars ? ` · ${stars} star${stars === 1 ? '' : 's'}` : '');
+                statsBox.hidden = false;
+            }
+
+            const extra = list.length - REPOS_SHOWN;
+            if (toggle && extra > 0) {
+                const closedText = `Show all repositories (${extra} more)`;
+                toggle.textContent = closedText;
+                toggle.hidden = false;
+                toggle.addEventListener('click', () => {
+                    const open = toggle.getAttribute('aria-expanded') === 'true';
+                    grid.querySelectorAll('.repo-card.is-extra').forEach(card => { card.hidden = open; });
+                    toggle.setAttribute('aria-expanded', String(!open));
+                    toggle.textContent = open ? closedText : 'Show fewer repositories';
+                });
+            }
+        })
+        .catch(() => {
+            // GitHub unreachable or rate-limited: the fallback cards stay on the page
         });
-        
-        // Click dot to scroll to specific project
-        dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                try {
-                    projectsContainer.scrollTo({
-                        left: index * window.innerWidth,
-                        behavior: 'smooth'
-                    });
-                } catch (error) {
-                    // Silently handle click errors
-                }
-            });
-        });
-    } catch (error) {
-        // Silently handle initialization errors
-    }
 }
 
-// Handle window resize with throttling
-let resizeTimeout;
-let isResizing = false;
-window.addEventListener('resize', () => {
-    if (!isResizing) {
-        isResizing = true;
-        clearTimeout(resizeTimeout);
-        resizeTimeout = setTimeout(() => {
-            try {
-                if (projectsContainer) {
-                    const currentIndex = Math.round(projectsContainer.scrollLeft / window.innerWidth);
-                    projectsContainer.scrollTo({
-                        left: currentIndex * window.innerWidth,
-                        behavior: 'smooth'
-                    });
-                }
-            } catch (error) {
-                // Silently handle resize errors
-            } finally {
-                isResizing = false;
-            }
-        }, 150);
+function buildRepoCard(repo) {
+    const card = document.createElement('div');
+    card.className = 'repo-card';
+
+    const title = document.createElement('h3');
+    title.textContent = repo.name;
+
+    const desc = document.createElement('p');
+    desc.className = 'repo-description';
+    desc.textContent = repo.description || 'No description yet.';
+
+    const meta = document.createElement('div');
+    meta.className = 'repo-meta';
+    const tags = [];
+    if (repo.language) tags.push(repo.language);
+    if (repo.stargazers_count) tags.push(`★ ${repo.stargazers_count}`);
+    tags.push('Updated ' + new Date(repo.pushed_at).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }));
+    tags.forEach(text => {
+        const tag = document.createElement('span');
+        tag.className = 'language';
+        tag.textContent = text;
+        meta.appendChild(tag);
+    });
+
+    const link = document.createElement('a');
+    link.className = 'repo-link';
+    link.href = repo.html_url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View on GitHub';
+
+    const actions = [link];
+    if (repo.homepage) {
+        const live = document.createElement('a');
+        live.className = 'repo-link';
+        live.href = repo.homepage;
+        live.target = '_blank';
+        live.rel = 'noopener noreferrer';
+        live.textContent = 'Live site';
+        actions.push(live);
     }
-});
+    const row = document.createElement('div');
+    row.className = 'repo-actions';
+    row.append(...actions);
+
+    card.append(title, desc, meta, row);
+    return card;
+}

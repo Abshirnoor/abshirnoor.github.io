@@ -251,3 +251,16 @@
         font-size: 13px;
     }
 }
+
+/* Live repository cards */
+.repo-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.repo-toggle {
+    font: inherit;
+    cursor: pointer;
+    margin-right: 12px;
+}

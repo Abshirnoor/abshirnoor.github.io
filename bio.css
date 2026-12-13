@@ -85,6 +85,47 @@ html, body {
     text-decoration: underline;
 }
 
+/* Timeline (Experience, Projects, Volunteering, Education) */
+.timeline {
+    list-style: none;
+    margin: 0 0 10px;
+    padding: 0;
+}
+
+.timeline li {
+    margin-bottom: 22px;
+}
+
+.timeline-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.timeline-role {
+    font-weight: 600;
+    color: #000;
+}
+
+.timeline-date {
+    font-size: 13px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.timeline-place {
+    font-size: 13px;
+    color: #666;
+    margin: 2px 0 6px !important;
+}
+
+.timeline li p {
+    margin-bottom: 0;
+    text-align: left;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
     .bio-section {

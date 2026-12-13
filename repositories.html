@@ -21,21 +21,20 @@
             <!-- Profile Section -->
             <div class="profile-section">
                 <div class="profile-image">
-                    <img src="https://avatars.githubusercontent.com/u/123456789?v=4" alt="Abshir Ali" class="github-avatar" id="github-avatar" loading="lazy">
+                    <img src="https://github.com/Abshirnoor.png" alt="Abshir Ali" class="github-avatar" id="github-avatar" loading="lazy">
                 </div>
                 <div class="profile-info">
                     <h1>Abshir Ali</h1>
                     <h2>@Abshirnoor</h2>
-                    <p class="bio">👨‍💻 Write good code</p>
-                    <div class="stats">
-                        <span><i class="fas fa-code-branch"></i> 21 repositories</span>
-                        <span><i class="fas fa-star"></i> 2 stars</span>
+                    <p class="bio">👨‍💻 Technical Lead at ODOROS · Software Engineer</p>
+                    <div class="stats" id="github-stats" hidden>
+                        <span><i class="fas fa-code-branch"></i> <span id="repo-count"></span></span>
                     </div>
                 </div>
             </div>
 
-            <!-- Repositories Grid -->
-            <div class="repositories-grid">
+            <!-- Repositories Grid: filled live from GitHub by script.js; the cards below are a fallback -->
+            <div class="repositories-grid" id="repo-grid">
                 <!-- Portfolio Website -->
                 <div class="repo-card">
                     <h3>abshirnoor.github.io</h3>
@@ -68,14 +67,15 @@
                     <a href="https://github.com/Abshirnoor/Slideshows" target="_blank" class="repo-link">View on GitHub</a>
                 </div>
 
-                <!-- Online Complaint Frontend -->
+                <!-- Ururi -->
                 <div class="repo-card">
-                    <h3>online-complaint-frontend</h3>
-                    <p class="repo-description">Frontend application for managing online complaints.</p>
+                    <h3>ururi</h3>
+                    <p class="repo-description">Simple project management and reporting for NGOs and teams: from raw data to clear dashboards and reports.</p>
                     <div class="repo-meta">
                         <span class="language">JavaScript</span>
+                        <span class="language">Node.js</span>
                     </div>
-                    <a href="https://github.com/Abshirnoor/online-complaint-frontend" target="_blank" class="repo-link">View on GitHub</a>
+                    <a href="https://github.com/Abshirnoor/ururi" target="_blank" class="repo-link">View on GitHub</a>
                 </div>
 
                 <!-- Portfolio v4 -->
@@ -101,8 +101,9 @@
 
             <!-- View All Section -->
             <div class="view-all-section">
+                <button type="button" class="view-all-btn repo-toggle" id="repo-toggle" aria-expanded="false" hidden></button>
                 <a href="https://github.com/Abshirnoor?tab=repositories" target="_blank" class="view-all-btn">
-                    View All Repositories
+                    Open on GitHub
                 </a>
             </div>
         </div>

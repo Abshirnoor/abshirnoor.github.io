@@ -380,8 +380,7 @@ a {
     .cv-content,
     .services-content,
     .repositories-content,
-    .teaching-content,
-    .bookshelf-content {
+    .teaching-content {
         margin-left: 0;
         width: 100%;
         padding-top: 80px;
@@ -475,20 +474,6 @@ a {
         gap: 15px;
     }
 
-    /* Bookshelf adjustments */
-    .books-container {
-        padding-top: 100px;
-    }
-
-    .book-item {
-        padding: 20px;
-        padding-top: 100px;
-    }
-
-    .book-title {
-        font-size: 60px;
-    }
-
     .page-titles {
         top: 100px;
         left: 20px;
@@ -514,11 +499,6 @@ a {
         padding-top: 60px;
     }
 
-    .book-item {
-        padding: 15px;
-        padding-top: 100px;
-    }
-
     .project-title {
         font-size: 80px;
         line-height: 1;
@@ -535,14 +515,9 @@ a {
         font-size: 40px;
     }
 
-    .book-title {
-        font-size: 40px;
-    }
-
     .cv-content,
     .services-content,
-    .repositories-content,
-    .bookshelf-content {
+    .repositories-content {
         padding: 15px;
         padding-top: 100px;
         overflow-y: auto;
@@ -557,10 +532,6 @@ a {
 
     .project-image {
         max-height: 50vh;
-    }
-
-    .book-preview {
-        display: none;
     }
 }
 
@@ -578,4 +549,8 @@ a {
     .mobile-nav {
         -webkit-backdrop-filter: blur(10px);
     }
+}
+/* Respect the hidden attribute everywhere */
+[hidden] {
+    display: none !important;
 }
