@@ -204,13 +204,15 @@
 
 .cv-request-intro,
 .cv-request-alt,
-.cv-request-sent {
+.cv-request-sent,
+.cv-request-error {
     font-size: 16px;
     line-height: 1.6;
     margin-bottom: 24px;
 }
 
-.cv-request-sent {
+.cv-request-sent,
+.cv-request-error {
     padding: 14px 18px;
     border: 1px solid rgba(0, 0, 0, 0.2);
 }

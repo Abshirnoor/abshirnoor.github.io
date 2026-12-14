@@ -34,12 +34,10 @@
 
                 <p class="cv-request-sent" id="cv-request-sent" hidden>Thank you. Your request has been sent and I'll email you my CV shortly.</p>
 
-                <form class="cv-request-form" id="cv-request-form" action="https://formsubmit.co/abshirceynte9@gmail.com" method="POST">
-                    <input type="hidden" name="_subject" value="New CV request from your portfolio">
-                    <input type="hidden" name="_template" value="table">
-                    <input type="hidden" name="_next" value="https://abshirnoor.github.io/cv.html?sent=1#request">
-                    <input type="hidden" name="_autoresponse" value="Thank you for your interest. I've received your request and will email you my CV shortly. - Abshir Ali">
-                    <input type="text" name="_honey" class="cv-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+                <p class="cv-request-error" id="cv-request-error" hidden></p>
+
+                <form class="cv-request-form" id="cv-request-form" novalidate>
+                    <input type="checkbox" name="botcheck" class="cv-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                     <label>Name
                         <input type="text" name="name" required autocomplete="name">
@@ -53,7 +51,7 @@
                     <label><span>Message <span class="optional">(optional)</span></span>
                         <textarea name="message" rows="3"></textarea>
                     </label>
-                    <button type="submit">Request CV</button>
+                    <button type="submit" id="cv-request-submit">Request CV</button>
                 </form>
 
                 <p class="cv-request-alt">Or email me directly at <a href="mailto:abshirceynte9@gmail.com?subject=CV%20Request%20-%20Abshir%20Ali">abshirceynte9@gmail.com</a></p>

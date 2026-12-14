@@ -110,12 +110,9 @@ document.addEventListener('DOMContentLoaded', () => {
         loadMenu();
     }, 10);
     
-    // Show confirmation after a CV request was sent
-    const sentNote = document.getElementById('cv-request-sent');
-    const requestForm = document.getElementById('cv-request-form');
-    if (sentNote && requestForm && new URLSearchParams(window.location.search).get('sent') === '1') {
-        sentNote.hidden = false;
-        requestForm.hidden = true;
+    // CV page: request form
+    if (document.getElementById('cv-request-form')) {
+        initCvRequestForm();
     }
 
     // Repositories page: load repos live from GitHub
@@ -250,4 +247,82 @@ function buildRepoCard(repo) {
 
     card.append(title, desc, meta, row);
     return card;
+}
+
+// CV request form
+// Requests are sent through Web3Forms (free, works on GitHub Pages) to the inbox
+// linked to the access key below. Until a key is set, or if sending fails,
+// the visitor's email app opens with the request already written.
+const WEB3FORMS_ACCESS_KEY = '';
+const CV_REQUEST_EMAIL = 'abshirceynte9@gmail.com';
+
+function initCvRequestForm() {
+    const form = document.getElementById('cv-request-form');
+    const sentNote = document.getElementById('cv-request-sent');
+    const errorNote = document.getElementById('cv-request-error');
+    const button = document.getElementById('cv-request-submit');
+
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errorNote.hidden = true;
+
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        if (data.get('botcheck')) return; // spam bot
+
+        const name = (data.get('name') || '').toString().trim();
+        const email = (data.get('email') || '').toString().trim();
+        const organisation = (data.get('organisation') || '').toString().trim();
+        const message = (data.get('message') || '').toString().trim();
+
+        if (!WEB3FORMS_ACCESS_KEY) {
+            openCvRequestEmail(name, email, organisation, message);
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = 'Sending...';
+        try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_ACCESS_KEY,
+                    subject: `CV request from ${name}`,
+                    from_name: 'Portfolio CV request',
+                    replyto: email,
+                    name,
+                    email,
+                    organisation: organisation || '-',
+                    message: message || '-'
+                })
+            });
+            const result = await res.json();
+            if (!res.ok || !result.success) throw new Error(result.message || 'Request failed');
+
+            form.hidden = true;
+            sentNote.hidden = false;
+        } catch (error) {
+            errorNote.textContent = 'The form could not send right now, so your email app will open with the request ready to send.';
+            errorNote.hidden = false;
+            openCvRequestEmail(name, email, organisation, message);
+        } finally {
+            button.disabled = false;
+            button.textContent = 'Request CV';
+        }
+    });
+}
+
+function openCvRequestEmail(name, email, organisation, message) {
+    const body = [
+        'Hello Abshir,',
+        '',
+        'I would like to request a copy of your CV.',
+        '',
+        `Name: ${name}`,
+        `Email: ${email}`,
+        organisation ? `Organisation: ${organisation}` : '',
+        message ? `\nMessage:\n${message}` : '',
+    ].filter(Boolean).join('\n');
+    window.location.href = `mailto:${CV_REQUEST_EMAIL}?subject=${encodeURIComponent('CV Request - Abshir Ali')}&body=${encodeURIComponent(body)}`;
 }
