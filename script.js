@@ -253,7 +253,7 @@ function buildRepoCard(repo) {
 // Requests are sent through Web3Forms (free, works on GitHub Pages) to the inbox
 // linked to the access key below. Until a key is set, or if sending fails,
 // the visitor's email app opens with the request already written.
-const WEB3FORMS_ACCESS_KEY = '';
+const WEB3FORMS_ACCESS_KEY = '4836ceea-37ab-4f74-aa9e-dbe37c454453';
 const CV_REQUEST_EMAIL = 'abshirceynte9@gmail.com';
 
 function initCvRequestForm() {
