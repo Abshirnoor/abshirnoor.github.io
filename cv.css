@@ -283,3 +283,39 @@
     position: absolute;
     left: -9999px;
 }
+
+/* Buttons as plain text links (site theme, no boxes) */
+.cv-request-form button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    background: none !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--text-color) !important;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+    transform: none !important;
+    transition: opacity 0.2s ease;
+}
+
+.cv-request-form button:hover {
+    opacity: 0.6 !important;
+    background: none !important;
+    color: var(--text-color) !important;
+    transform: none !important;
+}
+
+.cv-request-form button {
+    justify-self: start;
+    margin-top: 12px;
+    font-size: 16px;
+}

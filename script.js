@@ -166,14 +166,8 @@ function loadGitHubRepos() {
                 .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
             if (!list.length) return; // keep the fallback cards
 
-            grid.replaceChildren(...list.map((repo, i) => {
-                const card = buildRepoCard(repo);
-                if (i >= REPOS_SHOWN) {
-                    card.classList.add('is-extra');
-                    card.hidden = true;
-                }
-                return card;
-            }));
+            // Show the most recent ones here; the button opens the full list on GitHub
+            grid.replaceChildren(...list.slice(0, REPOS_SHOWN).map(buildRepoCard));
 
             if (statsBox) {
                 const stars = list.reduce((sum, repo) => sum + repo.stargazers_count, 0);
@@ -184,15 +178,7 @@ function loadGitHubRepos() {
 
             const extra = list.length - REPOS_SHOWN;
             if (toggle && extra > 0) {
-                const closedText = `Show all repositories (${extra} more)`;
-                toggle.textContent = closedText;
-                toggle.hidden = false;
-                toggle.addEventListener('click', () => {
-                    const open = toggle.getAttribute('aria-expanded') === 'true';
-                    grid.querySelectorAll('.repo-card.is-extra').forEach(card => { card.hidden = open; });
-                    toggle.setAttribute('aria-expanded', String(!open));
-                    toggle.textContent = open ? closedText : 'Show fewer repositories';
-                });
+                toggle.textContent = `Show all repositories (${extra} more)`;
             }
         })
         .catch(() => {

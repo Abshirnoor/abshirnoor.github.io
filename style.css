@@ -554,3 +554,29 @@ a {
 [hidden] {
     display: none !important;
 }
+
+/* Site footer (all pages except Repositories) */
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    flex-basis: 100%;
+    margin-top: 80px;
+    padding: 40px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+}
+
+.site-footer a {
+    color: var(--text-color);
+    opacity: 0.7;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}

@@ -254,3 +254,83 @@
         padding: 15px 0;
     }
 }
+
+/* Footer on its own row */
+.services-content {
+    flex-wrap: wrap;
+}
+
+/* Buttons in the site theme */
+.service-link,
+.consultation-link,
+.contact-link {
+    border-radius: 0;
+    border: 1px solid var(--text-color);
+    background: transparent;
+    color: var(--text-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.consultation-link {
+    background: var(--text-color);
+    color: #fff;
+}
+
+.service-link:hover,
+.contact-link:hover {
+    background: var(--text-color);
+    border-color: var(--text-color);
+    color: #fff;
+    transform: none;
+}
+
+.consultation-link:hover {
+    background: var(--text-color);
+    border-color: var(--text-color);
+    opacity: 0.85;
+    transform: none;
+}
+
+.contact-section {
+    border-radius: 0;
+}
+
+.consultation-link,
+.contact-link {
+    margin: 0 12px 12px 0;
+}
+
+/* Buttons as plain text links (site theme, no boxes) */
+.service-link, .consultation-link, .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    background: none !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    color: var(--text-color) !important;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+    cursor: pointer;
+    transform: none !important;
+    transition: opacity 0.2s ease;
+}
+
+.service-link:hover, .consultation-link:hover, .contact-link:hover {
+    opacity: 0.6 !important;
+    background: none !important;
+    color: var(--text-color) !important;
+    transform: none !important;
+}
+
+.consultation-link,
+.contact-link {
+    margin: 0 24px 10px 0 !important;
+}

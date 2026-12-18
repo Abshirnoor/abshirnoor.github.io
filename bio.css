@@ -85,45 +85,15 @@ html, body {
     text-decoration: underline;
 }
 
-/* Timeline (Experience, Projects, Volunteering, Education) */
-.timeline {
-    list-style: none;
-    margin: 0 0 10px;
-    padding: 0;
-}
-
-.timeline li {
-    margin-bottom: 22px;
-}
-
-.timeline-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    flex-wrap: wrap;
-}
-
-.timeline-role {
-    font-weight: 600;
+/* Quote */
+.bio-quote {
+    margin: 36px 0 10px;
+    padding: 0 0 0 20px;
+    border-left: 3px solid #000;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.45;
     color: #000;
-}
-
-.timeline-date {
-    font-size: 13px;
-    color: #666;
-    white-space: nowrap;
-}
-
-.timeline-place {
-    font-size: 13px;
-    color: #666;
-    margin: 2px 0 6px !important;
-}
-
-.timeline li p {
-    margin-bottom: 0;
-    text-align: left;
 }
 
 /* Responsive Design */
@@ -145,6 +115,10 @@ html, body {
     .bio-text p {
         font-size: 13px;
         line-height: 1.5;
+    }
+
+    .bio-quote {
+        font-size: 18px;
     }
 }
 
